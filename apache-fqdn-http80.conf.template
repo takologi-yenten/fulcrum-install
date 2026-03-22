@@ -1,0 +1,41 @@
+<VirtualHost *:80>
+    ServerName __FQDN__
+    DocumentRoot /var/www/http/__FQDN__
+
+    ServerTokens Prod
+    ServerSignature Off
+    TraceEnable Off
+
+    <Directory /var/www/http/__FQDN__>
+        Options -Indexes -ExecCGI -Includes -MultiViews
+        AllowOverride None
+        Require all granted
+
+        <LimitExcept GET HEAD>
+            Require all denied
+        </LimitExcept>
+    </Directory>
+
+    RewriteEngine On
+    RewriteCond %{REQUEST_URI} /$
+    RewriteRule ^ - [F]
+
+    <FilesMatch "\.(php|pl|py|cgi|sh|bash|lua)$">
+        Require all denied
+    </FilesMatch>
+
+    <FilesMatch "^\.">
+        Require all denied
+    </FilesMatch>
+
+    Header always set X-Frame-Options "DENY"
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set Referrer-Policy "no-referrer"
+    Header always set Content-Security-Policy "default-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"
+
+    SetOutputFilter RATE_LIMIT
+    SetEnv rate-limit 64
+
+    ErrorLog ${APACHE_LOG_DIR}/__FQDN___error.log
+    CustomLog ${APACHE_LOG_DIR}/__FQDN___access.log combined
+</VirtualHost>

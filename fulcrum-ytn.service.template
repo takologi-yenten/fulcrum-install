@@ -1,0 +1,28 @@
+[Unit]
+Description=Fulcrum-YTN Electrum Server (Yenten)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=fulcrum-ytn
+Group=fulcrum-ytn
+WorkingDirectory=/var/lib/fulcrum-ytn
+ExecStart=/usr/local/bin/fulcrum-ytn /etc/fulcrum-ytn/fulcrum.conf
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/fulcrum-ytn /etc/fulcrum-ytn
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictNamespaces=true
+RestrictRealtime=true
+MemoryDenyWriteExecute=true
+LimitNOFILE=65535
+
+[Install]
+WantedBy=multi-user.target
